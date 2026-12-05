@@ -1,0 +1,50 @@
+digraph SVD {
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3,
+         size="7.9,11.3", ratio=compress, page="8.27,11.69", center=true, labelloc=t,
+         label=<<FONT POINT-SIZE="22"><B>奇异值分解 A = U D Vᴴ 计算流程</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#555555">教材 §4.3 · 课件 Chapter 4 · 每年大题三（10 分）　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.15,0.08"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#2E5597", arrowsize=0.7];
+
+  start [shape=box, style="rounded,filled", fillcolor="#D9E2F3", label=<<B>已知 A（m×n）</B><BR/>先写出 Aᴴ = A 转置再取共轭<BR/><FONT COLOR="#C00000">⚠ 含 i 时一律用 ᴴ，不能只转置</FONT>>];
+
+  choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>① 选路线</B><BR/>n ≤ m ？>];
+
+  start -> choose;
+
+  /* ---------- 左：AᴴA 路线 ---------- */
+  L2 [label=<<B>② 算 AᴴA（n 阶）</B>>];
+  L3 [label=<<B>③ 求 AᴴA 的特征值</B><BR/>λ₁ ≥ λ₂ ≥ … ≥ λᵣ &gt; 0 = …<BR/>σᵢ = √λᵢ（r = rank A 个）<BR/><FONT COLOR="#C00000">⚠ 从大到小排；用迹验算 Σλ = tr</FONT>>];
+  L4 [label=<<B>④ 求 AᴴA 的单位正交特征向量 → V</B><BR/>V = ( v₁ … vᵣ | vᵣ₊₁ … vₙ )　<I>这一边完整，n 列</I><BR/><FONT COLOR="#C00000">⚠ 必须单位化；同一特征值多个向量先 Schmidt<BR/>⚠ 列顺序与 σ 对应（σ₁ 的向量放第 1 列）</FONT><BR/>可任选因子（±1、i 都行）>];
+  L5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 用公式求 U 的前 r 列</B><BR/><FONT POINT-SIZE="13"><B>uᵢ = A vᵢ / σᵢ</B></FONT>　（i = 1 … r）<BR/>自动是单位向量，不必再单位化<BR/><FONT COLOR="#C00000">⚠ 不能另外去求 AAᴴ 的特征向量当 U！<BR/>（两边各求会丢负号 / i）</FONT>>];
+  L6 [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>⑥ r &lt; m ？</B>>];
+  L6y [label=<<B>补全 U</B>：补 m − r 列<BR/>解 Aᴴx = 0（与 u₁…uᵣ 都正交）<BR/>→ Schmidt 正交化 → 单位化<BR/><FONT COLOR="#C00000">⚠ 补的列也必须单位、正交</FONT>>];
+
+  /* ---------- 右：AAᴴ 路线 ---------- */
+  R2 [label=<<B>② 算 AAᴴ（m 阶）</B>>];
+  R3 [label=<<B>③ 求 AAᴴ 的特征值</B><BR/>λ₁ ≥ λ₂ ≥ … ≥ λᵣ &gt; 0 = …<BR/>σᵢ = √λᵢ（r = rank A 个）<BR/><FONT COLOR="#C00000">⚠ 从大到小排；用迹验算 Σλ = tr</FONT>>];
+  R4 [label=<<B>④ 求 AAᴴ 的单位正交特征向量 → U</B><BR/>U = ( u₁ … uᵣ | uᵣ₊₁ … uₘ )　<I>这一边完整，m 列</I><BR/><FONT COLOR="#C00000">⚠ 必须单位化；同一特征值多个向量先 Schmidt<BR/>⚠ 列顺序与 σ 对应（σ₁ 的向量放第 1 列）</FONT><BR/>可任选因子（±1、i 都行）>];
+  R5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 用公式求 V 的前 r 列</B><BR/><FONT POINT-SIZE="13"><B>vᵢ = Aᴴ uᵢ / σᵢ</B></FONT>　（i = 1 … r）<BR/>自动是单位向量，不必再单位化<BR/><FONT COLOR="#C00000">⚠ 不能另外去求 AᴴA 的特征向量当 V！<BR/>（两边各求会丢负号 / i）</FONT>>];
+  R6 [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>⑥ r &lt; n ？</B>>];
+  R6y [label=<<B>补全 V</B>：补 n − r 列<BR/>解 Ax = 0（与 v₁…vᵣ 都正交）<BR/>→ Schmidt 正交化 → 单位化<BR/><FONT COLOR="#C00000">⚠ 补的列也必须单位、正交</FONT>>];
+
+  choose -> L2 [label=<  是：用 AᴴA<BR/>（n 阶更小）>];
+  choose -> R2 [label=<  否：用 AAᴴ<BR/>（m 阶更小）>];
+
+  L2 -> L3 -> L4 -> L5 -> L6;
+  L6 -> L6y [label=" 是"];
+  R2 -> R3 -> R4 -> R5 -> R6;
+  R6 -> R6y [label=" 是"];
+
+  /* ---------- 汇合 ---------- */
+  D7 [fillcolor="#D9E2F3", label=<<B>⑦ 写出结果　A = U · D · Vᴴ</B><BR/>U：m×m 酉矩阵　　V：n×n 酉矩阵<BR/>D：m×n，左上角 diag(σ₁ … σᵣ)，其余全 0<BR/>Vᴴ = V 转置再取共轭>];
+  L6 -> D7 [label=" 否：不用补"];
+  L6y -> D7;
+  R6 -> D7 [label=" 否：不用补"];
+  R6y -> D7;
+
+  D8 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑧ 验算（必做）</B><BR/>① 乘回去：U D Vᴴ = A ？<BR/>② U、V 每列长度 = 1，两两内积 = 0（复数用 ᴴ）<BR/><FONT COLOR="#555555">答案不唯一：满足 ①② 就对</FONT>>];
+  D7 -> D8;
+
+  notes [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>速查</B><BR ALIGN="LEFT"/>· 奇异值 = AᴴA 非零特征值开方；个数 = rank A<BR ALIGN="LEFT"/>· 最大奇异值 σ₁ = 谱范数 ‖A‖₂（第五章）<BR ALIGN="LEFT"/>· 正规矩阵：奇异值 = |特征值|<BR ALIGN="LEFT"/>· 只有满秩方阵一定不用补全；非方阵几乎总要补<BR ALIGN="LEFT"/>· 例：2024-25 II 第三题 A = ( −2 0 0 ; 0 i 0 )<BR ALIGN="LEFT"/>　AAᴴ = diag(4,1) → U = E，v₁ = Aᴴe₁/2 = (−1,0,0)ᵀ，<BR ALIGN="LEFT"/>　v₂ = (0,−i,0)ᵀ，补 v₃ = (0,0,1)ᵀ<BR ALIGN="LEFT"/>>];
+  D8 -> notes [style=invis];
+}
