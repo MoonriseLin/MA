@@ -1,0 +1,43 @@
+digraph SPEC {
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3,
+         size="7.9,11.3", ratio=compress, page="8.27,11.69", center=true, labelloc=t,
+         label=<<FONT POINT-SIZE="22"><B>谱分解 A = λ₁G₁ + … + λₖGₖ 计算流程</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#555555">教材 §4.5 · 课件 Chapter 4 · 每年大题四（10 分）　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.15,0.08"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#2E5597", arrowsize=0.7];
+
+  start [fillcolor="#D9E2F3", label=<<B>已知方阵 A（n×n）</B><BR/>前提：A 可对角化（题目一般写「已知正规矩阵」或「已知可对角化矩阵」）<BR/><FONT COLOR="#C00000">⚠ 不可对角化的矩阵没有谱分解（只能化 Jordan 形）</FONT>>];
+
+  S1 [label=<<B>① 求特征值</B>：|λE − A| = 0<BR/>按<B>互不相同</B>的值分组 λ₁, …, λₖ，记下重数<BR/><FONT COLOR="#C00000">⚠ 用迹验算：Σλ = tr A（也可用 Πλ = det A）<BR/>⚠ 实矩阵的复特征值成对共轭：有 2i 必有 −2i</FONT><BR/>技巧：分块对角先拆块；行和相等先把各列加到第 1 列>];
+
+  S2 [label=<<B>② 求特征向量</B>：解 (λᵢE − A)x = 0<BR/>化阶梯形 → 无主元的列 = 自由变量 → 轮流取 1、其余取 0<BR/><FONT COLOR="#C00000">⚠ 每个特征向量代回 Aξ = λξ 验算<BR/>⚠ 自由变量个数应 = 重数，否则不可对角化</FONT>>];
+
+  choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>A 是正规矩阵？</B><BR/>AᴴA = AAᴴ>];
+
+  start -> S1 -> S2 -> choose;
+
+  /* ---------- 左：方法一 正规矩阵 ---------- */
+  L3 [label=<<B>③ 同一特征值的多个向量 → Schmidt 正交化</B><BR/>η₂ = ξ₂ − (ξ₁ᴴξ₂ / ξ₁ᴴξ₁)·ξ₁<BR/><FONT COLOR="#C00000">⚠ 只在同一特征值内部做；<BR/>不同特征值的向量自动正交，不用管</FONT>>];
+  L4 [label=<<B>④ 全部单位化</B>　u = ξ / ‖ξ‖<BR/><FONT COLOR="#C00000">⚠ 复数长度 ‖ξ‖ = √(ξᴴξ)，例 ‖(1, i)‖ = √2</FONT>>];
+  L5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 求谱阵</B><BR/><FONT POINT-SIZE="13"><B>Gᵢ = Σ u uᴴ</B></FONT>（对属于 λᵢ 的每个单位向量求和）<BR/>(uuᴴ) 的 (j, k) 元 = uⱼ × (uₖ 的共轭)<BR/><FONT COLOR="#C00000">⚠ 第二个因子要取共轭</FONT><BR/><B>技巧</B>：最后一个 G = E − 其余 G 之和<BR/>（把重特征值放最后，可省去 Schmidt）>];
+
+  /* ---------- 右：方法二 可对角化矩阵 ---------- */
+  R3 [label=<<B>③ 特征向量按列排成 P</B><BR/>P = ( α₁, α₂, …, αₙ )<BR/><FONT COLOR="#C00000">⚠ 不要正交化、不要单位化<BR/>⚠ 记清每一列属于哪个 λ</FONT>>];
+  R4 [label=<<B>④ 求 P⁻¹</B>：[ P | E ] 行变换 → [ E | P⁻¹ ]<BR/>P⁻¹ 的各<B>行</B>记为 β₁ᵀ, β₂ᵀ, …, βₙᵀ<BR/><FONT COLOR="#C00000">⚠ 验算 P·P⁻¹ = E</FONT>>];
+  R5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 求谱阵</B><BR/><FONT POINT-SIZE="13"><B>Gᵢ = Σ αⱼ βⱼᵀ</B></FONT>（j 取属于 λᵢ 的那些列）<BR/>P 的第 j 列 × P⁻¹ 的第 j 行<BR/><FONT COLOR="#C00000">⚠ 列号和行号必须对应</FONT><BR/>得到的 Gᵢ 一般不是 Hermite 矩阵（正常）>];
+
+  choose -> L3 [label=<  是：方法一<BR/>（不用求逆）>];
+  choose -> R3 [label=<  否：方法二<BR/>（要求 P⁻¹）>];
+  L3 -> L4 -> L5;
+  R3 -> R4 -> R5;
+
+  /* ---------- 汇合 ---------- */
+  S6 [fillcolor="#D9E2F3", label=<<B>⑥ 写出结果</B><BR/><FONT POINT-SIZE="13"><B>A = λ₁G₁ + λ₂G₂ + … + λₖGₖ</B></FONT><BR/><FONT COLOR="#C00000">⚠ 重特征值只写一项（一个 Gᵢ 里装多个向量）</FONT>>];
+  L5 -> S6;
+  R5 -> S6;
+
+  S7 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑦ 验算（必做）</B><BR/>① G₁ + G₂ + … + Gₖ = E ？<BR/>② 抽查一个元素：Σλᵢ Gᵢ 是否等于 A<BR/><FONT COLOR="#555555">（可选）Gᵢ² = Gᵢ，GᵢGⱼ = 0</FONT>>];
+  S6 -> S7;
+
+  notes [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>速查</B><BR ALIGN="LEFT"/>· 正规矩阵：Hermite、实对称、反 Hermite、酉矩阵、对角矩阵（方法二对它们也能用，只是更繁）<BR ALIGN="LEFT"/>· 谱分解 = 把 A = PΛP⁻¹ 中的 Λ 按特征值拆开：Gᵢ = P Eᵢ P⁻¹<BR ALIGN="LEFT"/>· 应用：Aᵏ = Σ λᵢᵏ Gᵢ，f(A) = Σ f(λᵢ) Gᵢ（第六章）<BR ALIGN="LEFT"/>· 例：2024-25 第四题 A = ( 0 2 0 ; −2 0 0 ; 0 0 3 )，特征值 2i、−2i、3<BR ALIGN="LEFT"/>　u₁ = (1, i, 0)ᵀ/√2 → G₁ = ½( 1 −i 0 ; i 1 0 ; 0 0 0 )，G₂ 是 G₁ 的共轭，G₃ = diag(0,0,1)<BR ALIGN="LEFT"/>　A = 2i·G₁ − 2i·G₂ + 3·G₃<BR ALIGN="LEFT"/>>];
+  S7 -> notes [style=invis];
+}
