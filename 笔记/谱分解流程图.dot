@@ -14,6 +14,13 @@ digraph SPEC {
   choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>A 是正规矩阵？</B><BR/>AᴴA = AAᴴ>];
 
   start -> S1 -> S2 -> choose;
+  { node [group=main]; start; S1; S2; choose; S6; S7; notes; }
+  node [group=main, style=invis, label="", width=0.01, height=0.01] M3; M4; M5;
+  node [group="", style="rounded,filled"];
+  M3 -> M4 -> M5 -> S6 [style=invis, weight=20];
+  {rank=same; L3 -> M3 -> R3 [style=invis];} {rank=same; L4 -> M4 -> R4 [style=invis];} {rank=same; L5 -> M5 -> R5 [style=invis];}
+  { node [group=left]; L3; L4; L5; }
+  { node [group=right]; R3; R4; R5; }
 
   /* ---------- 左：方法一 正规矩阵 ---------- */
   L3 [label=<<B>③ 同一特征值的多个向量 → Schmidt 正交化</B><BR/>η₂ = ξ₂ − (ξ₁ᴴξ₂ / ξ₁ᴴξ₁)·ξ₁<BR/><FONT COLOR="#C00000">⚠ 只在同一特征值内部做；<BR/>不同特征值的向量自动正交，不用管</FONT>>];
@@ -26,6 +33,7 @@ digraph SPEC {
   R5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 求谱阵</B><BR/><FONT POINT-SIZE="13"><B>Gᵢ = Σ αⱼ βⱼᵀ</B></FONT>（j 取属于 λᵢ 的那些列）<BR/>P 的第 j 列 × P⁻¹ 的第 j 行<BR/><FONT COLOR="#C00000">⚠ 列号和行号必须对应</FONT><BR/>得到的 Gᵢ 一般不是 Hermite 矩阵（正常）>];
 
   choose -> L3 [label=<  是：方法一<BR/>（不用求逆）>];
+  choose -> M3 [style=invis, weight=20];
   choose -> R3 [label=<  否：方法二<BR/>（要求 P⁻¹）>];
   L3 -> L4 -> L5;
   R3 -> R4 -> R5;
