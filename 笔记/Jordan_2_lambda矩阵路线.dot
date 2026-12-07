@@ -22,7 +22,7 @@ digraph LAMBDA {
   L1 -> choose;
   diag -> choose [label=" 否"];
 
-  T [label=<<B>手段 A：初等变换化 Smith 形</B><BR/>① 把一个<B>非零常数</B>（或次数最低的元素）<BR/>　 挪到左上角<BR/>② 用它把第 1 行、第 1 列其余元素消成 0<BR/>③ 对右下角小矩阵重复<BR/>④ 对角元调成首一，检查 d₁ | d₂ | …<BR/><FONT COLOR="#C00000">⚠ 只能乘非零常数；可以加上另一行的 φ(λ) 倍<BR/>⚠ 行、列变换都可以用</FONT>>];
+  T [label=<<B>手段 A：初等变换化 Smith 形</B><BR/>① 选一个<B>非零常数</B>（没有就选次数最低的元素）<BR/>② <B>挪到左上角</B> = 用「交换行、交换列」把它换到 (1,1) 位置<BR/>③ 该行乘 1/c，使左上角为 1<BR/>④ Rᵢ − aᵢ₁(λ)·R₁ 消第 1 列；Cⱼ − a₁ⱼ(λ)·C₁ 消第 1 行<BR/>⑤ 对右下角小矩阵重复；⑥ 对角元调成首一，检查 d₁ | d₂ | …<BR/><B>没有常数时</B>：先加减凑出常数<BR/>例 diag(λ, λ−1)：R₁+R₂ → C₁−C₂ 得左上角 λ−(λ−1) = 1<BR/><FONT COLOR="#C00000">⚠ 行、列变换都可以用（不同于解方程组）<BR/>⚠ 只能乘<B>非零常数</B>；不能乘 λ、不能除以多项式<BR/>⚠ 可以加上另一行（列）的 φ(λ) 倍<BR/>⚠ 消元用左上角元素去消；对角形 ≠ Smith 形，先查整除<BR/>⚠ 最后各对角元调成首一（如 −(λ−2) 要乘 −1）</FONT>>];
   M [label=<<B>手段 B：行列式因子</B><BR/>算 Dₖ = gcd（所有 k 阶子式）<BR/>再相除 dₖ = Dₖ / Dₖ₋₁<BR/><B>技巧</B>：找到一个值为常数<BR/>（或两个互素）的 (n−1) 阶子式<BR/>⇒ D₁ = … = Dₙ₋₁ = 1，只剩 dₙ = |λE − A|<BR/><FONT COLOR="#C00000">⚠ 三阶题大多如此，但要真的找出那个子式</FONT>>];
   choose -> T;
   choose -> M;
@@ -38,7 +38,7 @@ digraph LAMBDA {
   quick -> jf [style=dashed, label=" 若还要 Jordan 形"];
   { rank=same; choose; quick; }
 
-  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B><BR/>P 的列按 J 的块顺序排：<BR/>1 阶块 → 特征向量；k 阶块 → 链 x₁, …, xₖ，(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
+  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B>　<FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>P 的列按 J 的块顺序排：<BR/>1 阶块 → 特征向量；k 阶块 → 链 x₁, …, xₖ，(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
   jf -> P;
 
   ex [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>完整例</B>　A = ( −1 1 0 ; −4 3 0 ; 1 0 2 )<BR ALIGN="LEFT"/>λE − A = ( λ+1 −1 0 ; 4 λ−3 0 ; −1 0 λ−2 )<BR ALIGN="LEFT"/>手段 A：交换 C₁C₂、R₁×(−1) → 消元 → ( 1 0 0 ; 0 (λ−1)² 0 ; 0 −1 λ−2 ) → … → diag(1, 1, (λ−1)²(λ−2))<BR ALIGN="LEFT"/>手段 B：取第 1、3 行和第 1、2 列，二阶子式 = −1 ⇒ D₂ = 1，d₃ = |λE − A| = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>初等因子 (λ−1)², λ−2 → J = diag(J₂(1), 2)，m(λ) = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>P = ( 0 1 0 ; 0 2 1 ; 1 −1 −1 )（列：λ=2 特征向量 | λ=1 的链 x₁, x₂）<BR ALIGN="LEFT"/>>];

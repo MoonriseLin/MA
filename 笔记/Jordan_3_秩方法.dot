@@ -29,7 +29,7 @@ digraph RANK {
 
   m [group=main, fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 最小多项式</B>　<FONT POINT-SIZE="13"><B>m(λ) = Π (λ − a)^(a 的最大块阶数)</B></FONT><BR/>可对角化 ⟺ 所有块都是 1 阶 ⟺ m(λ) 无重根>];
 
-  P [group=main, fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑥（若要求）相似变换矩阵 P</B>：按 J 的块顺序排列各列<BR/>1 阶块 → 特征向量；k 阶块 → 链 x₁, …, xₖ：(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；x₁ 要选使下一步有解的那个；验算 AP = PJ</FONT>>];
+  P [group=main, fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑥（若要求）相似变换矩阵 P</B>　<FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT>：按 J 的块顺序排列各列<BR/>1 阶块 → 特征向量；k 阶块 → 链 x₁, …, xₖ：(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；x₁ 要选使下一步有解的那个；验算 AP = PJ</FONT>>];
 
   next [group=main, fillcolor="#FFFFFF", color="#7F7F7F", label=<<B>⑦ 大题二后半：矩阵函数</B>（第六章）　f(A) = P · f(J) · P⁻¹，或用 m(λ) 写多项式表示>];
 
