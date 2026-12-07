@@ -1,0 +1,59 @@
+digraph STAIRS {
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.2, ranksep=0.22, pad=0.15,
+         labelloc=t,
+         label=<<FONT POINT-SIZE="26"><B>第二章（四）秩方法补充：块数定不下来时</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#555555">接第三页 ③′ · 课件 Chapter 2-2.pdf「用矩阵秩的方法求 Jordan 形」　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=14, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.1,0.05"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=12, color="#2E5597", arrowsize=0.7];
+
+  when [fillcolor="#FFF2CC", color="#BF9000", label=<<B>什么时候需要</B><BR/>某个特征值 a 的代数重数 p ≥ 4，且块数 1 &lt; q &lt; p<BR/>例：p = 4、q = 2 → 可能是 J₃+J₁，也可能是 J₂+J₂（块数都是 2）<BR/>→ 只看 r₁ 分不出，要看 r₂ = rank((A − aE)²) 甚至 r₃>];
+
+  why [label=<<B>① 原理：每乘一次 (A − aE)，每个「还没耗尽」的块秩少 1</B><BR/>记 N = Jₖ(a) − aE（对角线全为 0，上方一排是 1）<BR/>rank N = k − 1，rank N² = k − 2，…，rank Nᵏ = 0，之后一直是 0<BR/>其他特征值的块减去 aE 后可逆，乘几次都满秩、秩不变<BR/>⇒ 从 rₖ₋₁ 到 rₖ 的下降量 = <B>阶数 ≥ k 的块的个数</B>>];
+
+  demo [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3" COLSPAN="5"><B>单个块的秩随次数的变化：rank (Jₖ(a) − aE)ʲ</B></TD></TR>
+    <TR><TD BGCOLOR="#D9E2F3"><B>块</B></TD><TD BGCOLOR="#D9E2F3"><B>j = 1</B></TD><TD BGCOLOR="#D9E2F3"><B>j = 2</B></TD><TD BGCOLOR="#D9E2F3"><B>j = 3</B></TD><TD BGCOLOR="#D9E2F3"><B>j = 4</B></TD></TR>
+    <TR><TD>J₁(a)</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD></TR>
+    <TR><TD>J₂(a)</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>0</TD></TR>
+    <TR><TD>J₃(a)</TD><TD>2</TD><TD>1</TD><TD>0</TD><TD>0</TD></TR>
+    <TR><TD>J₄(a)</TD><TD>3</TD><TD>2</TD><TD>1</TD><TD>0</TD></TR>
+  </TABLE>>];
+
+  formula [fillcolor="#E2F0D9", color="#548235", label=<<B>② 公式</B>（rⱼ = rank (A − aE)ʲ，r₀ = n）<BR/><FONT POINT-SIZE="16"><B>阶数 ≥ j 的块数 = rⱼ₋₁ − rⱼ</B></FONT><BR/><FONT POINT-SIZE="16"><B>阶数恰为 j 的块数 = (rⱼ₋₁ − rⱼ) − (rⱼ − rⱼ₊₁)</B></FONT><BR/>j = 1 时就是块数 q = n − r₁<BR/>rⱼ 不再下降时的 j = <B>最大块阶数</B>（= m(λ) 中 λ − a 的次数）<BR/><FONT COLOR="#C00000">⚠ 每次都是 (A − aE) 的幂，不是 A 的幂<BR/>⚠ 检查：所有块阶数之和 = 代数重数 p</FONT>>];
+
+  steps [label=<<B>③ 操作步骤</B><BR/>1. 算 N = A − aE 和 r₁ = rank N<BR/>2. 算 N² = N · N 和 r₂；必要时再算 N³ 和 r₃ …<BR/>3. 直到秩不再下降（或块数已凑够 p）<BR/>4. 画「秩阶梯」：依次写出下降量，读出各阶块数>];
+
+  when -> why -> demo -> formula -> steps;
+
+  ex1 [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
+    <TR><TD BGCOLOR="#D9E2F3" COLSPAN="2"><B>例 1</B>　(λ−2)⁴<BR/>A = (2 1 1 0; 0 2 0 1; 0 0 2 0; 0 0 0 2)</TD></TR>
+    <TR><TD ALIGN="LEFT">N = A − 2E =<BR ALIGN="LEFT"/>(0 1 1 0; 0 0 0 1;<BR ALIGN="LEFT"/> 0 0 0 0; 0 0 0 0)<BR ALIGN="LEFT"/>N² 只有 (1,4) 元为 1<BR ALIGN="LEFT"/>N³ = 0<BR ALIGN="LEFT"/></TD>
+        <TD ALIGN="LEFT">r₁ = 2，r₂ = 1，r₃ = 0<BR ALIGN="LEFT"/>≥1 阶：4−2 = 2 块<BR ALIGN="LEFT"/>≥2 阶：2−1 = 1 块<BR ALIGN="LEFT"/>≥3 阶：1−0 = 1 块<BR ALIGN="LEFT"/>≥4 阶：0 块<BR ALIGN="LEFT"/><B>→ J₃(2) + J₁(2)</B><BR ALIGN="LEFT"/><B>m(λ) = (λ−2)³</B><BR ALIGN="LEFT"/></TD></TR>
+  </TABLE>>];
+
+  ex2 [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
+    <TR><TD BGCOLOR="#D9E2F3" COLSPAN="2"><B>例 2</B>　(λ−2)⁴<BR/>A = (2 1 0 1; 0 2 0 0; 0 0 2 1; 0 0 0 2)</TD></TR>
+    <TR><TD ALIGN="LEFT">N = A − 2E =<BR ALIGN="LEFT"/>(0 1 0 1; 0 0 0 0;<BR ALIGN="LEFT"/> 0 0 0 1; 0 0 0 0)<BR ALIGN="LEFT"/>N² = 0<BR ALIGN="LEFT"/></TD>
+        <TD ALIGN="LEFT">r₁ = 2，r₂ = 0<BR ALIGN="LEFT"/>≥1 阶：4−2 = 2 块<BR ALIGN="LEFT"/>≥2 阶：2−0 = 2 块<BR ALIGN="LEFT"/>≥3 阶：0 块<BR ALIGN="LEFT"/><B>→ J₂(2) + J₂(2)</B><BR ALIGN="LEFT"/><B>m(λ) = (λ−2)²</B><BR ALIGN="LEFT"/></TD></TR>
+  </TABLE>>];
+
+  steps -> ex1; steps -> ex2;
+  { rank=same; ex1; ex2; }
+
+  note12 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>对比</B>：两例的特征多项式都是 (λ−2)⁴，r₁ 都是 2（都是 2 个块）<BR/>只有 r₂ 不同（1 与 0）→ 块结构不同、最小多项式也不同>];
+  ex1 -> note12; ex2 -> note12;
+
+  ex3 [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3" COLSPAN="6"><B>例 3（课件例 5）</B>　10 阶矩阵，|λE − A| = (λ−2)⁷(λ−3)³，已知各秩</TD></TR>
+    <TR><TD BGCOLOR="#D9E2F3"><B>特征值</B></TD><TD BGCOLOR="#D9E2F3"><B>r₁, r₂, r₃, r₄</B></TD><TD BGCOLOR="#D9E2F3"><B>≥1 阶</B></TD><TD BGCOLOR="#D9E2F3"><B>≥2 阶</B></TD><TD BGCOLOR="#D9E2F3"><B>≥3 阶</B></TD><TD BGCOLOR="#D9E2F3"><B>结论</B></TD></TR>
+    <TR><TD>λ = 2（p = 7）</TD><TD>7, 4, 3, 3</TD><TD>10−7 = 3</TD><TD>7−4 = 3</TD><TD>4−3 = 1</TD><TD>J₃ + J₂ + J₂</TD></TR>
+    <TR><TD>λ = 3（p = 3）</TD><TD>8, 7, 7</TD><TD>10−8 = 2</TD><TD>8−7 = 1</TD><TD>7−7 = 0</TD><TD>J₂ + J₁</TD></TR>
+  </TABLE>>];
+  note12 -> ex3 [style=invis];
+
+  tip [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>速记</B><BR ALIGN="LEFT"/>· 秩阶梯 n = r₀ ≥ r₁ ≥ r₂ ≥ …：相邻两级的落差 = 「还够长」的块数<BR ALIGN="LEFT"/>· 落差序列从大到小；落差变成 0 的那一级 = 最大块阶数<BR ALIGN="LEFT"/>· 例 3 中 λ = 2 的秩在 r₃ = r₄ = 3 停止下降，是因为剩下的 3 是 λ = 3 那几块贡献的满秩部分<BR ALIGN="LEFT"/>· 考试中 p ≤ 3 占绝大多数，这一页主要用来应对 4 阶及以上的题<BR ALIGN="LEFT"/>>];
+  ex3 -> tip [style=invis];
+}

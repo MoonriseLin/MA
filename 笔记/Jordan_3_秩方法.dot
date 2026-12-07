@@ -9,7 +9,7 @@ digraph RANK {
 
   S1 [group=main, label=<<B>① 求特征多项式 |λE − A| 并因式分解</B><BR/>得到每个特征值 a 及其<B>代数重数 p</B><BR/>（p = 属于 a 的所有块的阶数之和）<BR/><FONT COLOR="#C00000">⚠ 用迹验算：Σλ = tr A</FONT><BR/>技巧：分块对角先拆块；按零多的行（列）展开>];
 
-  S2 [group=main, label=<<B>② 对每个特征值 a 算 r₁ = rank(A − aE)</B><BR/><FONT POINT-SIZE="16"><B>块数 q = n − r₁</B></FONT><BR/>（= 几何重数 = a 的初等因子个数）<BR/>单根 p = 1：直接是一个 1 阶块，不用算<BR/><FONT COLOR="#C00000">⚠ 用 A − aE 算秩（不是 J − aE）</FONT>>];
+  S2 [group=main, label=<<B>② 对每个特征值 a 算 r₁ = rank(A − aE)</B><BR/><FONT POINT-SIZE="16"><B>块数 q = n − r₁</B></FONT><BR/>（= 几何重数 = λE − A 中 a 对应的初等因子个数）<BR/>单根 p = 1：直接是一个 1 阶块，不用算<BR/><FONT COLOR="#C00000">⚠ 用 A − aE 算秩（不是 J − aE）</FONT>>];
 
   enough [group=main, shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", margin="0.05,0.05", label=<<B>p ≤ 3 或 q = 1 或 q = p ？</B>>];
 
@@ -23,7 +23,7 @@ digraph RANK {
     <TR><TD>任意</TD><TD>q = 1</TD><TD>一个 p 阶块</TD></TR>
   </TABLE>>];
 
-  more [label=<<B>③′ 继续算 rₖ = rank((A − aE)ᵏ)</B><BR/>（r₀ = n）<BR/><FONT POINT-SIZE="16"><B>阶数 ≥ k 的块数 = rₖ₋₁ − rₖ</B></FONT><BR/>算到 rₖ 不再下降为止<BR/>例：p = 4、q = 2 时<BR/>J₂+J₂ 的 r₂ = 0，J₃+J₁ 的 r₂ = 1<BR/><FONT COLOR="#C00000">⚠ 秩停止下降时的 k<BR/>= 最大块阶数</FONT>>];
+  more [label=<<B>③′ 继续算 rₖ = rank((A − aE)ᵏ)</B><BR/>（r₀ = n）<BR/><FONT POINT-SIZE="16"><B>阶数 ≥ k 的块数 = rₖ₋₁ − rₖ</B></FONT><BR/>算到 rₖ 不再下降为止<BR/>例：p = 4、q = 2 时<BR/>J₂+J₂ 的 r₂ = 0，J₃+J₁ 的 r₂ = 1<BR/><FONT COLOR="#C00000">⚠ 秩停止下降时的 k<BR/>= 最大块阶数</FONT><BR/><FONT COLOR="#548235"><B>详见第四页</B></FONT>>];
 
   J [group=main, fillcolor="#D9E2F3", label=<<B>④ 写出 J</B>：所有块拼成分块对角矩阵<BR/>Jₖ(a)：对角线是 a，<FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>块的顺序可任意；检查各块阶数之和 = n>];
 

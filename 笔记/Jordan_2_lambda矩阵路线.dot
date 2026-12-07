@@ -23,11 +23,11 @@ digraph LAMBDA {
   diag -> choose [label=" 否"];
 
   T [label=<<B>手段 A：初等变换化 Smith 形</B><BR/>① 选一个<B>非零常数</B><BR/>　 （没有就选次数最低的元素）<BR/>② <B>挪到左上角</B>：交换行、交换列<BR/>　 把它换到 (1,1) 位置<BR/>③ 该行乘 1/c，左上角变 1<BR/>④ Rᵢ − aᵢ₁(λ)·R₁ 消第 1 列<BR/>　 Cⱼ − a₁ⱼ(λ)·C₁ 消第 1 行<BR/>⑤ 对右下角小矩阵重复<BR/>⑥ 对角元调成首一，查 d₁ | d₂ | …<BR/><B>没有常数时</B>：先加减凑出常数<BR/>例 diag(λ, λ−1)：R₁+R₂，C₁−C₂<BR/>→ 左上角 λ−(λ−1) = 1<BR/><FONT COLOR="#C00000">⚠ 行、列变换都可以用<BR/>⚠ 只能乘<B>非零常数</B>；<BR/>　 不能乘 λ、不能除以多项式<BR/>⚠ 可加另一行（列）的 φ(λ) 倍<BR/>⚠ 用左上角元素去消元<BR/>⚠ 最后调首一（−(λ−2) 乘 −1）</FONT>>];
-  M [label=<<B>手段 B：行列式因子</B><BR/>算 Dₖ = gcd（所有 k 阶子式）<BR/>再相除 dₖ = Dₖ / Dₖ₋₁<BR/><B>技巧</B>：找到一个值为常数<BR/>（或两个互素）的 (n−1) 阶子式<BR/>⇒ D₁ = … = Dₙ₋₁ = 1<BR/>⇒ 只剩 dₙ = |λE − A|<BR/><FONT COLOR="#C00000">⚠ 三阶题大多如此，<BR/>但要真的找出那个子式</FONT>>];
+  M [label=<<B>手段 B：行列式因子</B><BR/>算 Dₖ = gcd（λE − A 的所有 k 阶子式）<BR/>再相除 dₖ = Dₖ / Dₖ₋₁<BR/><B>技巧</B>：找到一个值为常数<BR/>（或两个互素）的 (n−1) 阶子式<BR/>⇒ D₁ = … = Dₙ₋₁ = 1<BR/>⇒ 只剩 dₙ = |λE − A|<BR/><FONT COLOR="#C00000">⚠ 三阶题大多如此，<BR/>但要真的找出那个子式</FONT>>];
   choose -> T;
   choose -> M;
 
-  inv [label=<<B>不变因子 d₁ | d₂ | … | dₙ</B><BR/>Smith 形 = diag(d₁, …, dₙ)<BR/>乘积 = 特征多项式（验算）>];
+  inv [label=<<B>不变因子 d₁ | d₂ | … | dₙ</B><BR/>Smith 形 = diag(d₁, …, dₙ)<BR/>乘积 = |λE − A|（验算）>];
   T -> inv; M -> inv;
 
   ed [label=<<B>初等因子</B>：每个 dₖ 分解成 (λ − a)ᵉ，全部列出<BR/><FONT COLOR="#C00000">⚠ 一个 dₖ 含多个特征值时要拆开<BR/>如 (λ−2)²(λ−3) → (λ−2)², λ−3</FONT>>];
@@ -42,5 +42,6 @@ digraph LAMBDA {
   jf -> P;
 
   ex [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>完整例</B>　A = ( −1 1 0 ; −4 3 0 ; 1 0 2 )<BR ALIGN="LEFT"/>λE − A = ( λ+1 −1 0 ; 4 λ−3 0 ; −1 0 λ−2 )<BR ALIGN="LEFT"/>手段 A：C₁↔C₂、R₁×(−1)，消元 → … → diag(1, 1, (λ−1)²(λ−2))<BR ALIGN="LEFT"/>手段 B：第 1、3 行 × 第 1、2 列的二阶子式 = −1<BR ALIGN="LEFT"/>　⇒ D₂ = 1，d₃ = |λE − A| = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>初等因子 (λ−1)², λ−2 → J = diag(J₂(1), 2)<BR ALIGN="LEFT"/>m(λ) = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>>];
-  P -> ex [style=invis];
+  T -> ex [style=invis];
+  { rank=same; ex -> jf [style=invis]; }
 }

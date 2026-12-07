@@ -21,7 +21,8 @@ render 谱分解流程图.dot     "$TMP/spec.pdf";  a4 "$TMP/spec.pdf" 谱分解
 render Jordan_1_因子逻辑链.dot      "$TMP/j1.pdf"
 render Jordan_2_lambda矩阵路线.dot  "$TMP/j2.pdf"
 render Jordan_3_秩方法.dot          "$TMP/j3.pdf"
-pdfunite "$TMP/j1.pdf" "$TMP/j2.pdf" "$TMP/j3.pdf" "$TMP/jordan.pdf"
+render Jordan_4_秩阶梯.dot          "$TMP/j4.pdf"
+pdfunite "$TMP/j1.pdf" "$TMP/j2.pdf" "$TMP/j3.pdf" "$TMP/j4.pdf" "$TMP/jordan.pdf"
 a4 "$TMP/jordan.pdf" Jordan标准形流程图.pdf
 
 rm -rf "$TMP"
