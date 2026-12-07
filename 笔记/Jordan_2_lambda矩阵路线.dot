@@ -30,15 +30,15 @@ digraph LAMBDA {
   inv [label=<<B>不变因子 d₁ | d₂ | … | dₙ</B><BR/>Smith 形 = diag(d₁, …, dₙ)<BR/>乘积 = |λE − A|（验算）>];
   T -> inv; M -> inv;
 
-  ed [label=<<B>初等因子</B>：每个 dₖ 分解成 (λ − a)ᵉ，全部列出<BR/><FONT COLOR="#C00000">⚠ 一个 dₖ 含多个特征值时要拆开<BR/>如 (λ−2)²(λ−3) → (λ−2)², λ−3</FONT>>];
+  ed [label=<<B>初等因子</B>：每个 dₖ 分解成 (λ − λᵢ)ᵉ，全部列出<BR/><FONT COLOR="#C00000">⚠ 一个 dₖ 含多个特征值时要拆开<BR/>如 (λ−2)²(λ−3) → (λ−2)², λ−3</FONT>>];
   inv -> ed;
 
-  jf [fillcolor="#E2F0D9", color="#548235", label=<<B>Jordan 标准形 + 最小多项式</B><BR/>每个 (λ − a)ᵏ → 一个 k 阶块 Jₖ(a)<BR/><FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>m(λ) = dₙ（最后一个不变因子）>];
+  jf [fillcolor="#E2F0D9", color="#548235", label=<<B>Jordan 标准形 + 最小多项式</B><BR/>每个 (λ − λᵢ)ᵏ → 一个 k 阶块 Jₖ(λᵢ)<BR/><FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>m(λ) = dₙ（最后一个不变因子）>];
   ed -> jf;
   quick -> jf [style=dashed, label=" 若还要 Jordan 形"];
   { rank=same; T; M; quick; }
 
-  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B><BR/><FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>P 的列按 J 的块顺序排<BR/>1 阶块 → 特征向量<BR/>k 阶块 → 链 x₁, …, xₖ：(A − aE)x₁ = 0，<BR/>(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
+  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B><BR/><FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>P 的列按 J 的块顺序排<BR/>1 阶块 → 特征向量<BR/>k 阶块 → 链 x₁, …, xₖ：(A − λᵢE)x₁ = 0，<BR/>(A − λᵢE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
   jf -> P;
 
   ex [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>完整例</B>　A = ( −1 1 0 ; −4 3 0 ; 1 0 2 )<BR ALIGN="LEFT"/>λE − A = ( λ+1 −1 0 ; 4 λ−3 0 ; −1 0 λ−2 )<BR ALIGN="LEFT"/>手段 A：C₁↔C₂、R₁×(−1)，消元 → … → diag(1, 1, (λ−1)²(λ−2))<BR ALIGN="LEFT"/>手段 B：第 1、3 行 × 第 1、2 列的二阶子式 = −1<BR ALIGN="LEFT"/>　⇒ D₂ = 1，d₃ = |λE − A| = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>初等因子 (λ−1)², λ−2 → J = diag(J₂(1), 2)<BR ALIGN="LEFT"/>m(λ) = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>>];

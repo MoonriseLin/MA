@@ -7,9 +7,9 @@ digraph RANK {
 
   start [group=main, fillcolor="#D9E2F3", label=<<B>已知数字矩阵 A（n×n）</B><BR/>求 Jordan 形 J、最小多项式 m(λ)（有时求 P）>];
 
-  S1 [group=main, label=<<B>① 求特征多项式 |λE − A| 并因式分解</B><BR/>得到每个特征值 a 及其<B>代数重数 p</B><BR/>（p = 属于 a 的所有块的阶数之和）<BR/><FONT COLOR="#C00000">⚠ 用迹验算：Σλ = tr A</FONT><BR/>技巧：分块对角先拆块；按零多的行（列）展开>];
+  S1 [group=main, label=<<B>① 求特征多项式 |λE − A| 并因式分解</B><BR/>得到每个特征值 λᵢ 及其<B>代数重数 p</B><BR/>（p = 属于 λᵢ 的所有块的阶数之和）<BR/><FONT COLOR="#C00000">⚠ 用迹验算：Σλ = tr A</FONT><BR/>技巧：分块对角先拆块；按零多的行（列）展开>];
 
-  S2 [group=main, label=<<B>② 对每个特征值 a 算 r₁ = rank(A − aE)</B><BR/><FONT POINT-SIZE="16"><B>块数 q = n − r₁</B></FONT><BR/>（= 几何重数 = λE − A 中 a 对应的初等因子个数）<BR/>单根 p = 1：直接是一个 1 阶块，不用算<BR/><FONT COLOR="#C00000">⚠ 用 A − aE 算秩（不是 J − aE）</FONT>>];
+  S2 [group=main, label=<<B>② 对每个特征值 λᵢ 算 r₁ = rank(λᵢE − A)</B><BR/><FONT POINT-SIZE="16"><B>块数 q = n − r₁</B></FONT><BR/>（= 几何重数 = λE − A 中 λᵢ 对应的初等因子个数）<BR/>单根 p = 1：直接是一个 1 阶块，不用算<BR/><FONT COLOR="#C00000">⚠ 用 λᵢE − A 算秩（λᵢ 代入具体特征值，不能保留变量 λ）</FONT>>];
 
   enough [group=main, shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", margin="0.05,0.05", label=<<B>p ≤ 3 或 q = 1 或 q = p ？</B>>];
 
@@ -23,13 +23,13 @@ digraph RANK {
     <TR><TD>任意</TD><TD>q = 1</TD><TD>一个 p 阶块</TD></TR>
   </TABLE>>];
 
-  more [label=<<B>③′ 继续算 rₖ = rank((A − aE)ᵏ)</B><BR/>（r₀ = n）<BR/><FONT POINT-SIZE="16"><B>阶数 ≥ k 的块数 = rₖ₋₁ − rₖ</B></FONT><BR/>算到 rₖ 不再下降为止<BR/>例：p = 4、q = 2 时<BR/>J₂+J₂ 的 r₂ = 0，J₃+J₁ 的 r₂ = 1<BR/><FONT COLOR="#C00000">⚠ 秩停止下降时的 k<BR/>= 最大块阶数</FONT><BR/><FONT COLOR="#548235"><B>详见第四页</B></FONT>>];
+  more [label=<<B>③′ 继续算 rₖ = rank(λᵢE − A)ᵏ</B><BR/>（r₀ = n）<BR/><FONT POINT-SIZE="16"><B>阶数 ≥ k 的块数 = rₖ₋₁ − rₖ</B></FONT><BR/>算到 rₖ 不再下降为止<BR/>例：p = 4、q = 2 时<BR/>J₂+J₂ 的 r₂ = 0，J₃+J₁ 的 r₂ = 1<BR/><FONT COLOR="#C00000">⚠ 秩停止下降时的 k<BR/>= 最大块阶数</FONT><BR/><FONT COLOR="#548235"><B>详见第四页</B></FONT>>];
 
-  J [group=main, fillcolor="#D9E2F3", label=<<B>④ 写出 J</B>：所有块拼成分块对角矩阵<BR/>Jₖ(a)：对角线是 a，<FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>块的顺序可任意；检查各块阶数之和 = n>];
+  J [group=main, fillcolor="#D9E2F3", label=<<B>④ 写出 J</B>：所有块拼成分块对角矩阵<BR/>Jₖ(λᵢ)：对角线是 λᵢ，<FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>块的顺序可任意；检查各块阶数之和 = n>];
 
-  m [ fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 最小多项式</B><BR/><FONT POINT-SIZE="16"><B>m(λ) = Π (λ − a)^(a 的最大块阶数)</B></FONT><BR/>可对角化 ⟺ 全是 1 阶块 ⟺ m(λ) 无重根>];
+  m [ fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 最小多项式</B><BR/><FONT POINT-SIZE="16"><B>m(λ) = Π (λ − λᵢ)^(λᵢ 的最大块阶数)</B></FONT><BR/>可对角化 ⟺ 全是 1 阶块 ⟺ m(λ) 无重根>];
 
-  P [group=main, fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑥（若要求）相似变换矩阵 P</B><BR/><FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>按 J 的块顺序排列各列：1 阶块 → 特征向量<BR/>k 阶块 → 链：(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；x₁ 要选使下一步有解的<BR/>⚠ 验算 AP = PJ</FONT>>];
+  P [group=main, fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑥（若要求）相似变换矩阵 P</B><BR/><FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>按 J 的块顺序排列各列：1 阶块 → 特征向量<BR/>k 阶块 → 链：(A − λᵢE)x₁ = 0，(A − λᵢE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；x₁ 要选使下一步有解的<BR/>⚠ 验算 AP = PJ</FONT>>];
 
   next [ fillcolor="#FFFFFF", color="#7F7F7F", label=<<B>⑦ 大题二后半：矩阵函数</B>（第六章）<BR/>f(A) = P · f(J) · P⁻¹，或用 m(λ) 写多项式表示>];
 
@@ -45,13 +45,13 @@ digraph RANK {
   ex [group=main, shape=plaintext, label=<
   <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
     <TR><TD BGCOLOR="#D9E2F3"><B>真题</B></TD><TD BGCOLOR="#D9E2F3"><B>特征多项式</B></TD><TD BGCOLOR="#D9E2F3"><B>秩 → 块数</B></TD><TD BGCOLOR="#D9E2F3"><B>J</B></TD><TD BGCOLOR="#D9E2F3"><B>m(λ)</B></TD></TR>
-    <TR><TD ALIGN="LEFT">2022 二 / 2024 三<BR ALIGN="LEFT"/>(2 2 1; −2 6 1; 0 0 4)</TD><TD>(λ−4)³</TD><TD>rank(A−4E) = 1<BR/>→ 2 块</TD><TD>J₂(4) + J₁(4)</TD><TD>(λ−4)²</TD></TR>
+    <TR><TD ALIGN="LEFT">2022 二 / 2024 三<BR ALIGN="LEFT"/>(2 2 1; −2 6 1; 0 0 4)</TD><TD>(λ−4)³</TD><TD>rank(4E−A) = 1<BR/>→ 2 块</TD><TD>J₂(4) + J₁(4)</TD><TD>(λ−4)²</TD></TR>
     <TR><TD ALIGN="LEFT">2024-25 II 二<BR ALIGN="LEFT"/>(−3 0 0 0; 1 −3 0 0;<BR ALIGN="LEFT"/> 0 0 4 0; 0 0 1 4)</TD><TD>(λ+3)²(λ−4)²</TD><TD>秩都是 3<BR/>→ 各 1 块</TD><TD>J₂(−3) + J₂(4)</TD><TD>(λ+3)²(λ−4)²</TD></TR>
-    <TR><TD ALIGN="LEFT">2025-26 回忆题<BR ALIGN="LEFT"/>(0 1 0; −4 4 0; −2 1 2)</TD><TD>(λ−2)³</TD><TD>rank(A−2E) = 1<BR/>→ 2 块</TD><TD>J₂(2) + J₁(2)</TD><TD>(λ−2)²</TD></TR>
-    <TR><TD ALIGN="LEFT">第一章练习 20<BR ALIGN="LEFT"/>(−1 1 0; −4 3 0; 1 0 2)</TD><TD>(λ−1)²(λ−2)</TD><TD>rank(A−E) = 2<BR/>→ 1 块</TD><TD>J₂(1) + J₁(2)</TD><TD>(λ−1)²(λ−2)</TD></TR>
+    <TR><TD ALIGN="LEFT">2025-26 回忆题<BR ALIGN="LEFT"/>(0 1 0; −4 4 0; −2 1 2)</TD><TD>(λ−2)³</TD><TD>rank(2E−A) = 1<BR/>→ 2 块</TD><TD>J₂(2) + J₁(2)</TD><TD>(λ−2)²</TD></TR>
+    <TR><TD ALIGN="LEFT">第一章练习 20<BR ALIGN="LEFT"/>(−1 1 0; −4 3 0; 1 0 2)</TD><TD>(λ−1)²(λ−2)</TD><TD>rank(E−A) = 2<BR/>→ 1 块</TD><TD>J₂(1) + J₁(2)</TD><TD>(λ−1)²(λ−2)</TD></TR>
   </TABLE>>];
   P -> ex [style=invis]; next -> ex [style=invis];
 
-  why [group=main, shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>为什么块数 = n − rank(A − aE)</B><BR ALIGN="LEFT"/>· 每个 Jₖ(a) 减去 aE 后秩为 k − 1（恰好少 1）<BR ALIGN="LEFT"/>　其他特征值的块减去 aE 后仍满秩<BR ALIGN="LEFT"/>· A 与 J 相似 ⇒ rank(A − aE) = rank(J − aE)<BR ALIGN="LEFT"/>　⇒ n − rank = 属于 a 的块数<BR ALIGN="LEFT"/>· 对应第二页：块数 = a 的初等因子个数<BR ALIGN="LEFT"/>　最大块阶数 = a 在 dₙ 中的次数<BR ALIGN="LEFT"/>>];
+  why [group=main, shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>为什么块数 = n − rank(λᵢE − A)</B><BR ALIGN="LEFT"/>· 每个块的 λᵢE − Jₖ(λᵢ) 秩为 k − 1（恰好少 1）<BR ALIGN="LEFT"/>　其他特征值的块：λᵢE − Jₘ(μ) 可逆，仍满秩<BR ALIGN="LEFT"/>· A 与 J 相似 ⇒ rank(λᵢE − A) = rank(λᵢE − J)<BR ALIGN="LEFT"/>　⇒ n − rank = 属于 λᵢ 的块数<BR ALIGN="LEFT"/>· 对应第二页：块数 = λᵢ 的初等因子个数<BR ALIGN="LEFT"/>　最大块阶数 = λᵢ 在 dₙ 中的次数<BR ALIGN="LEFT"/>>];
   ex -> why [style=invis];
 }
