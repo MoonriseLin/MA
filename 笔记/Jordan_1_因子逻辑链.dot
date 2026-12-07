@@ -1,6 +1,6 @@
 digraph FACTORS {
-  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.3, ranksep=0.35, pad=0.3,
-         size="7.9,11.3", ratio=compress, page="8.27,11.69", center=true, labelloc=t,
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.3, ranksep=0.78, pad=0.3,
+         labelloc=t,
          label=<<FONT POINT-SIZE="22"><B>第二章（一）三种因子的逻辑链</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#555555">教材 §2.1–2.2 · 课件 2-1.pdf · 填空第 2 题（约 6 分，每年必考）　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
   node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.15,0.08"];
   edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#2E5597", arrowsize=0.7];

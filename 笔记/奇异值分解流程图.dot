@@ -1,6 +1,6 @@
 digraph SVD {
   graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.35, ranksep=0.32, pad=0.3,
-         size="7.9,11.3", ratio=compress, page="8.27,11.69", center=true, labelloc=t,
+         labelloc=t,
          label=<<FONT POINT-SIZE="22"><B>奇异值分解 A = U D Vᴴ 计算流程</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#555555">教材 §4.3 · 课件 Chapter 4 · 每年大题三（10 分）　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
   node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.15,0.08"];
   edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#2E5597", arrowsize=0.7];
