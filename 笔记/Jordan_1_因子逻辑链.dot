@@ -43,6 +43,6 @@ digraph FACTORS {
   J -> ex [style=invis];
   m -> ex [style=invis];
 
-  key [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>核心定理</B><BR ALIGN="LEFT"/>· A 与 B 相似 ⟺ λE−A 与 λE−B 等价 ⟺ 不变因子（或初等因子、或行列式因子）相同<BR ALIGN="LEFT"/>· λ-矩阵等价 ⟺ <B>秩相同且初等因子相同</B>（两个条件缺一不可）<BR ALIGN="LEFT"/>· 某特征值的初等因子个数 = 它的 Jordan 块个数 = 几何重数 = n − rank(λE − A)<BR ALIGN="LEFT"/>>];
+  key [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>核心定理</B><BR ALIGN="LEFT"/>· A 与 B 相似 ⟺ λE−A 与 λE−B 等价 ⟺ 不变因子（或初等因子、或行列式因子）相同<BR ALIGN="LEFT"/>· λ-矩阵等价 ⟺ <B>秩相同且初等因子相同</B>（两个条件缺一不可）<BR ALIGN="LEFT"/>· 某特征值的初等因子个数 = 它的 Jordan 块个数 = 几何重数 = n − rank(λE − A)（秩方法，见第三页）<BR ALIGN="LEFT"/>· 两条路线：填空给 λ-矩阵 → 第二页 λ-矩阵路线；大题给数字矩阵 → 第三页秩方法<BR ALIGN="LEFT"/>>];
   ex -> key [style=invis];
 }

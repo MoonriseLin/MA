@@ -7,7 +7,7 @@ digraph LAMBDA {
 
   start [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>题目给的是？</B>>];
 
-  L1 [fillcolor="#D9E2F3", label=<<B>数字矩阵 A</B>（大题二）<BR/>写出特征矩阵 λE − A>];
+  L1 [fillcolor="#D9E2F3", label=<<B>数字矩阵 A</B>（大题二）<BR/>写出特征矩阵 λE − A<BR/><FONT COLOR="#548235">大题更快：改用秩方法（见第三页）</FONT>>];
   R1 [fillcolor="#D9E2F3", label=<<B>λ-矩阵 A(λ)</B>（填空 2）<BR/>常见：对角形 λ-矩阵>];
   start -> L1 [label=" 数字矩阵"];
   start -> R1 [label=" λ-矩阵"];
