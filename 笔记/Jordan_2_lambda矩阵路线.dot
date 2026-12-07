@@ -1,13 +1,13 @@
 digraph LAMBDA {
-  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.3, ranksep=0.55, pad=0.3,
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.2, ranksep=0.22, pad=0.15,
          labelloc=t,
-         label=<<FONT POINT-SIZE="22"><B>第二章（二）λ-矩阵路线流程</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#555555">教材 §2.1–2.3 · 课件 2-1.pdf、Chapter 2-2.pdf　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
-  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.15,0.08"];
-  edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#2E5597", arrowsize=0.7];
+         label=<<FONT POINT-SIZE="26"><B>第二章（二）λ-矩阵路线流程</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#555555">教材 §2.1–2.3 · 课件 2-1.pdf、Chapter 2-2.pdf　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=14, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.1,0.05"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=12, color="#2E5597", arrowsize=0.7];
 
   start [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>题目给的是？</B>>];
 
-  L1 [fillcolor="#D9E2F3", label=<<B>数字矩阵 A</B>（大题二）<BR/>写出特征矩阵 λE − A<BR/><FONT COLOR="#548235">大题更快：改用秩方法（见第三页）</FONT>>];
+  L1 [fillcolor="#D9E2F3", label=<<B>数字矩阵 A</B>（大题二）<BR/>写出 λE − A<BR/><FONT COLOR="#548235">大题更快：用秩方法（第三页）</FONT>>];
   R1 [fillcolor="#D9E2F3", label=<<B>λ-矩阵 A(λ)</B>（填空 2）<BR/>常见：对角形 λ-矩阵>];
   start -> L1 [label=" 数字矩阵"];
   start -> R1 [label=" λ-矩阵"];
@@ -15,32 +15,32 @@ digraph LAMBDA {
   diag [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>是对角形？</B>>];
   R1 -> diag;
 
-  quick [fillcolor="#E2F0D9", color="#548235", label=<<B>对角形的快捷做法（最常考）</B><BR/>① 每个对角元分别因式分解 → 全部列出 = <B>初等因子</B><BR/>② 每个因式的幂<B>从高到低</B>放进 dᵣ, dᵣ₋₁, …<BR/>　 不够补 1 → <B>不变因子</B><BR/>③ Dₖ = d₁ d₂ … dₖ → <B>行列式因子</B><BR/>例：diag( λ(λ−1), λ² ) → 初等因子 λ, λ−1, λ²<BR/>→ d₁ = λ，d₂ = λ²(λ−1) → D₁ = λ，D₂ = λ³(λ−1)<BR/><FONT COLOR="#C00000">⚠ 对角元不满足整除关系时，它不是 Smith 形，<BR/>不能直接当不变因子</FONT>>];
+  quick [fillcolor="#E2F0D9", color="#548235", label=<<B>对角形的快捷做法（最常考）</B><BR/>① 各对角元分别因式分解<BR/>　 全部列出 = <B>初等因子</B><BR/>② 各因式的幂<B>从高到低</B><BR/>　 放进 dᵣ, dᵣ₋₁, …，不够补 1<BR/>　 → <B>不变因子</B><BR/>③ Dₖ = d₁ … dₖ → <B>行列式因子</B><BR/>例：diag( λ(λ−1), λ² )<BR/>→ 初等因子 λ, λ−1, λ²<BR/>→ d₁ = λ，d₂ = λ²(λ−1)<BR/>→ D₁ = λ，D₂ = λ³(λ−1)<BR/><FONT COLOR="#C00000">⚠ 对角元不满足整除关系<BR/>就不是 Smith 形，<BR/>不能直接当不变因子</FONT>>];
   diag -> quick [label=" 是"];
 
   choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>求不变因子</B><BR/>选一种手段>];
   L1 -> choose;
   diag -> choose [label=" 否"];
 
-  T [label=<<B>手段 A：初等变换化 Smith 形</B><BR/>① 选一个<B>非零常数</B>（没有就选次数最低的元素）<BR/>② <B>挪到左上角</B> = 用「交换行、交换列」把它换到 (1,1) 位置<BR/>③ 该行乘 1/c，使左上角为 1<BR/>④ Rᵢ − aᵢ₁(λ)·R₁ 消第 1 列；Cⱼ − a₁ⱼ(λ)·C₁ 消第 1 行<BR/>⑤ 对右下角小矩阵重复；⑥ 对角元调成首一，检查 d₁ | d₂ | …<BR/><B>没有常数时</B>：先加减凑出常数<BR/>例 diag(λ, λ−1)：R₁+R₂ → C₁−C₂ 得左上角 λ−(λ−1) = 1<BR/><FONT COLOR="#C00000">⚠ 行、列变换都可以用（不同于解方程组）<BR/>⚠ 只能乘<B>非零常数</B>；不能乘 λ、不能除以多项式<BR/>⚠ 可以加上另一行（列）的 φ(λ) 倍<BR/>⚠ 消元用左上角元素去消；对角形 ≠ Smith 形，先查整除<BR/>⚠ 最后各对角元调成首一（如 −(λ−2) 要乘 −1）</FONT>>];
-  M [label=<<B>手段 B：行列式因子</B><BR/>算 Dₖ = gcd（所有 k 阶子式）<BR/>再相除 dₖ = Dₖ / Dₖ₋₁<BR/><B>技巧</B>：找到一个值为常数<BR/>（或两个互素）的 (n−1) 阶子式<BR/>⇒ D₁ = … = Dₙ₋₁ = 1，只剩 dₙ = |λE − A|<BR/><FONT COLOR="#C00000">⚠ 三阶题大多如此，但要真的找出那个子式</FONT>>];
+  T [label=<<B>手段 A：初等变换化 Smith 形</B><BR/>① 选一个<B>非零常数</B><BR/>　 （没有就选次数最低的元素）<BR/>② <B>挪到左上角</B>：交换行、交换列<BR/>　 把它换到 (1,1) 位置<BR/>③ 该行乘 1/c，左上角变 1<BR/>④ Rᵢ − aᵢ₁(λ)·R₁ 消第 1 列<BR/>　 Cⱼ − a₁ⱼ(λ)·C₁ 消第 1 行<BR/>⑤ 对右下角小矩阵重复<BR/>⑥ 对角元调成首一，查 d₁ | d₂ | …<BR/><B>没有常数时</B>：先加减凑出常数<BR/>例 diag(λ, λ−1)：R₁+R₂，C₁−C₂<BR/>→ 左上角 λ−(λ−1) = 1<BR/><FONT COLOR="#C00000">⚠ 行、列变换都可以用<BR/>⚠ 只能乘<B>非零常数</B>；<BR/>　 不能乘 λ、不能除以多项式<BR/>⚠ 可加另一行（列）的 φ(λ) 倍<BR/>⚠ 用左上角元素去消元<BR/>⚠ 最后调首一（−(λ−2) 乘 −1）</FONT>>];
+  M [label=<<B>手段 B：行列式因子</B><BR/>算 Dₖ = gcd（所有 k 阶子式）<BR/>再相除 dₖ = Dₖ / Dₖ₋₁<BR/><B>技巧</B>：找到一个值为常数<BR/>（或两个互素）的 (n−1) 阶子式<BR/>⇒ D₁ = … = Dₙ₋₁ = 1<BR/>⇒ 只剩 dₙ = |λE − A|<BR/><FONT COLOR="#C00000">⚠ 三阶题大多如此，<BR/>但要真的找出那个子式</FONT>>];
   choose -> T;
   choose -> M;
 
-  inv [label=<<B>不变因子 d₁ | d₂ | … | dₙ</B><BR/>Smith 形 = diag(d₁, …, dₙ)　　乘积 = 特征多项式（验算）>];
+  inv [label=<<B>不变因子 d₁ | d₂ | … | dₙ</B><BR/>Smith 形 = diag(d₁, …, dₙ)<BR/>乘积 = 特征多项式（验算）>];
   T -> inv; M -> inv;
 
-  ed [label=<<B>初等因子</B>：每个 dₖ 分解成 (λ − a)ᵉ，全部列出<BR/><FONT COLOR="#C00000">⚠ 一个 dₖ 里含多个特征值时要拆开（如 (λ−2)²(λ−3) → (λ−2)², λ−3）</FONT>>];
+  ed [label=<<B>初等因子</B>：每个 dₖ 分解成 (λ − a)ᵉ，全部列出<BR/><FONT COLOR="#C00000">⚠ 一个 dₖ 含多个特征值时要拆开<BR/>如 (λ−2)²(λ−3) → (λ−2)², λ−3</FONT>>];
   inv -> ed;
 
-  jf [fillcolor="#E2F0D9", color="#548235", label=<<B>Jordan 标准形 + 最小多项式</B><BR/>每个 (λ − a)ᵏ → 一个 k 阶块 Jₖ(a)，<FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>m(λ) = dₙ（最后一个不变因子）>];
+  jf [fillcolor="#E2F0D9", color="#548235", label=<<B>Jordan 标准形 + 最小多项式</B><BR/>每个 (λ − a)ᵏ → 一个 k 阶块 Jₖ(a)<BR/><FONT COLOR="#C00000">1 在对角线上方</FONT><BR/>m(λ) = dₙ（最后一个不变因子）>];
   ed -> jf;
   quick -> jf [style=dashed, label=" 若还要 Jordan 形"];
-  { rank=same; choose; quick; }
+  { rank=same; T; M; quick; }
 
-  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B>　<FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>P 的列按 J 的块顺序排：<BR/>1 阶块 → 特征向量；k 阶块 → 链 x₁, …, xₖ，(A − aE)x₁ = 0，(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
+  P [fillcolor="#FCE4D6", color="#C55A11", label=<<B>（若要求）相似变换矩阵 P</B><BR/><FONT COLOR="#7F7F7F">（链方法：第六章再学）</FONT><BR/>P 的列按 J 的块顺序排<BR/>1 阶块 → 特征向量<BR/>k 阶块 → 链 x₁, …, xₖ：(A − aE)x₁ = 0，<BR/>(A − aE)xⱼ₊₁ = xⱼ<BR/><FONT COLOR="#C00000">⚠ 链中特征向量在前；验算 AP = PJ</FONT>>];
   jf -> P;
 
-  ex [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=10, label=<<B>完整例</B>　A = ( −1 1 0 ; −4 3 0 ; 1 0 2 )<BR ALIGN="LEFT"/>λE − A = ( λ+1 −1 0 ; 4 λ−3 0 ; −1 0 λ−2 )<BR ALIGN="LEFT"/>手段 A：交换 C₁C₂、R₁×(−1) → 消元 → ( 1 0 0 ; 0 (λ−1)² 0 ; 0 −1 λ−2 ) → … → diag(1, 1, (λ−1)²(λ−2))<BR ALIGN="LEFT"/>手段 B：取第 1、3 行和第 1、2 列，二阶子式 = −1 ⇒ D₂ = 1，d₃ = |λE − A| = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>初等因子 (λ−1)², λ−2 → J = diag(J₂(1), 2)，m(λ) = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>P = ( 0 1 0 ; 0 2 1 ; 1 −1 −1 )（列：λ=2 特征向量 | λ=1 的链 x₁, x₂）<BR ALIGN="LEFT"/>>];
+  ex [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>完整例</B>　A = ( −1 1 0 ; −4 3 0 ; 1 0 2 )<BR ALIGN="LEFT"/>λE − A = ( λ+1 −1 0 ; 4 λ−3 0 ; −1 0 λ−2 )<BR ALIGN="LEFT"/>手段 A：C₁↔C₂、R₁×(−1)，消元 → … → diag(1, 1, (λ−1)²(λ−2))<BR ALIGN="LEFT"/>手段 B：第 1、3 行 × 第 1、2 列的二阶子式 = −1<BR ALIGN="LEFT"/>　⇒ D₂ = 1，d₃ = |λE − A| = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>初等因子 (λ−1)², λ−2 → J = diag(J₂(1), 2)<BR ALIGN="LEFT"/>m(λ) = (λ−1)²(λ−2)<BR ALIGN="LEFT"/>>];
   P -> ex [style=invis];
 }
