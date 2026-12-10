@@ -18,6 +18,10 @@ render () {  # $1 = dot 文件  $2 = 输出 PDF
 render 奇异值分解流程图.dot "$TMP/svd.pdf";   a4 "$TMP/svd.pdf"  奇异值分解流程图.pdf
 render 谱分解流程图.dot     "$TMP/spec.pdf";  a4 "$TMP/spec.pdf" 谱分解流程图.pdf
 
+render 幂级数求和流程图.dot "$TMP/ser.pdf";  a4 "$TMP/ser.pdf"  幂级数求和流程图.pdf
+render 矩阵函数流程图.dot   "$TMP/mf.pdf";   a4 "$TMP/mf.pdf"   矩阵函数流程图.pdf
+render 常见证明思路.dot     "$TMP/pf.pdf";   a4 "$TMP/pf.pdf"   常见证明思路.pdf
+
 render Jordan_1_因子逻辑链.dot      "$TMP/j1.pdf"
 render Jordan_2_lambda矩阵路线.dot  "$TMP/j2.pdf"
 render Jordan_3_秩方法.dot          "$TMP/j3.pdf"
@@ -26,6 +30,6 @@ pdfunite "$TMP/j1.pdf" "$TMP/j2.pdf" "$TMP/j3.pdf" "$TMP/j4.pdf" "$TMP/jordan.pd
 a4 "$TMP/jordan.pdf" Jordan标准形流程图.pdf
 
 rm -rf "$TMP"
-for f in 奇异值分解流程图.pdf 谱分解流程图.pdf Jordan标准形流程图.pdf; do
+for f in *.pdf; do
   echo "$f: $(pdfinfo "$f" | grep -E 'Pages|Page size' | tr -s ' ' | tr '\n' ' ')"
 done

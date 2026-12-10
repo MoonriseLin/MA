@@ -1,0 +1,41 @@
+digraph PROOFS {
+  graph [fontname="Noto Sans CJK SC", pad=0.15, labelloc=t,
+         label=<<FONT POINT-SIZE="26"><B>常见证明：只记思路</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#555555">大题六（范数，10 分）· 第八题（5–6 分）· 大题证明　　年份 = 考过的真题</FONT>>];
+  node [fontname="Noto Sans CJK SC", fontsize=13, shape=plaintext];
+
+  t [label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3"><B>要证明</B></TD><TD BGCOLOR="#D9E2F3"><B>核心思路</B></TD><TD BGCOLOR="#D9E2F3"><B>考过</B></TD></TR>
+
+    <TR><TD COLSPAN="3" BGCOLOR="#E2F0D9" ALIGN="LEFT"><B>范数（第五章）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">ρ(A) ≤ ‖A‖（任意矩阵范数）</TD><TD ALIGN="LEFT">Ax = λx，令 X = (x, 0, …, 0)，AX = λX<BR ALIGN="LEFT"/>|λ|‖X‖ = ‖AX‖ ≤ ‖A‖‖X‖</TD><TD>2023 六(1)</TD></TR>
+    <TR><TD ALIGN="LEFT">正规矩阵 ρ(A) = ‖A‖₂</TD><TD ALIGN="LEFT">A = U diag(λᵢ) Uᴴ ⇒ AᴴA = U diag(|λᵢ|²) Uᴴ<BR ALIGN="LEFT"/>⇒ ‖A‖₂ = max|λᵢ|</TD><TD>2022 六(1)</TD></TR>
+    <TR><TD ALIGN="LEFT">‖A‖₂² ≤ ‖A‖₁‖A‖∞</TD><TD ALIGN="LEFT">‖A‖₂² = ‖AᴴA‖₂ = ρ(AᴴA) ≤ ‖AᴴA‖₁<BR ALIGN="LEFT"/>　　≤ ‖Aᴴ‖₁‖A‖₁ = ‖A‖∞‖A‖₁</TD><TD>2023 六(2)</TD></TR>
+    <TR><TD ALIGN="LEFT">谱范数酉不变 ‖UAV‖₂ = ‖A‖₂</TD><TD ALIGN="LEFT">(UAV)ᴴ(UAV) = Vᴴ(AᴴA)V<BR ALIGN="LEFT"/>与 AᴴA 相似，特征值相同</TD><TD>2019 II 四<BR/>2020 五</TD></TR>
+    <TR><TD ALIGN="LEFT">F 范数酉不变 ‖UA‖_F = ‖A‖_F</TD><TD ALIGN="LEFT">‖A‖_F² = tr(AᴴA)，UᴴU = E</TD><TD>填空</TD></TR>
+    <TR><TD ALIGN="LEFT">‖AB‖_F ≤ ‖A‖₂‖B‖_F</TD><TD ALIGN="LEFT">B 按列分块：‖AB‖_F² = Σ‖Abⱼ‖₂²<BR ALIGN="LEFT"/>　　≤ ‖A‖₂² Σ‖bⱼ‖₂²</TD><TD>2021 I 七(2)</TD></TR>
+    <TR><TD ALIGN="LEFT">√(xᴴAx) 是向量范数（A 正定）</TD><TD ALIGN="LEFT">A = QᴴQ（Q 可逆）⇒ 它 = ‖Qx‖₂<BR ALIGN="LEFT"/>三条公理沿用 2-范数</TD><TD>2024 六<BR/>（习题 5-6）</TD></TR>
+    <TR><TD ALIGN="LEFT">n·max|aᵢⱼ| 是矩阵范数</TD><TD ALIGN="LEFT">关键是相容性：|(AB)ᵢⱼ| ≤ n·max|a|·max|b|</TD><TD>2014 五<BR/>2018 五</TD></TR>
+
+    <TR><TD COLSPAN="3" BGCOLOR="#E2F0D9" ALIGN="LEFT"><B>矩阵函数（第六章）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">det eᴬ = e^{tr A}</TD><TD ALIGN="LEFT">A = PJP⁻¹，e^J 上三角，对角元 e^{λᵢ}<BR ALIGN="LEFT"/>乘积 = e^{Σλᵢ}</TD><TD>2019 II 七<BR/>填空每年</TD></TR>
+    <TR><TD ALIGN="LEFT">det e^{A+B} = det eᴬ · det eᴮ</TD><TD ALIGN="LEFT">用上一行：e^{tr A + tr B}（不需要 AB = BA）</TD><TD>2024 八</TD></TR>
+    <TR><TD ALIGN="LEFT">AB = BA ⇒ e^{A+B} = eᴬeᴮ</TD><TD ALIGN="LEFT">幂级数展开，可交换时二项式定理成立<BR ALIGN="LEFT"/>反例 A = (0 1; 0 0)，B = Aᵀ</TD><TD>习题 6-14</TD></TR>
+    <TR><TD ALIGN="LEFT">A Hermite ⇒ e^{iA} 酉<BR ALIGN="LEFT"/>A 实反对称 ⇒ eᴬ 正交</TD><TD ALIGN="LEFT">(e^{iA})ᴴ = e^{−iA}，iA 与 −iA 可交换<BR ALIGN="LEFT"/>⇒ 乘积 = E</TD><TD>习题 6-12<BR/>6-13</TD></TR>
+
+    <TR><TD COLSPAN="3" BGCOLOR="#E2F0D9" ALIGN="LEFT"><B>正定 / Hermite（第三章）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">A 正定、B Hermite<BR ALIGN="LEFT"/>⇒ AB 特征值为实数</TD><TD ALIGN="LEFT">A = QᴴQ，(Qᴴ)⁻¹(AB)Qᴴ = QBQᴴ 是 Hermite 矩阵</TD><TD>2018 三、2014 三<BR/>（习题 3-18）</TD></TR>
+    <TR><TD ALIGN="LEFT">A 正定、B 反 Hermite<BR ALIGN="LEFT"/>⇒ A ± B 可逆</TD><TD ALIGN="LEFT">A + B = Qᴴ(E + C)Q，C 反 Hermite<BR ALIGN="LEFT"/>特征值为 0 或纯虚数 ⇒ E + C 可逆</TD><TD>2020 六、2021 I 五<BR/>（习题 3-23）</TD></TR>
+    <TR><TD ALIGN="LEFT">A 半正定且 A ≠ 0 ⇒ |A + E| &gt; 1</TD><TD ALIGN="LEFT">特征值 λᵢ ≥ 0 且不全为 0 ⇒ Π(1 + λᵢ) &gt; 1</TD><TD>习题 3-19</TD></TR>
+    <TR><TD ALIGN="LEFT">A 半正定 ≠ 0，B 正定<BR ALIGN="LEFT"/>⇒ |A + B| &gt; |B|</TD><TD ALIGN="LEFT">B = QᴴQ，|A + B| = |B|·|(Qᴴ)⁻¹AQ⁻¹ + E|<BR ALIGN="LEFT"/>化为上一行</TD><TD>2010、2011<BR/>（习题 3-20）</TD></TR>
+    <TR><TD ALIGN="LEFT">Hermite 且 A² = A<BR ALIGN="LEFT"/>⇒ 酉相似于 diag(E_r, 0)</TD><TD ALIGN="LEFT">Hermite 可酉对角化；λ² = λ ⇒ λ = 0 或 1</TD><TD>2019 I 六<BR/>（习题 3-13）</TD></TR>
+    <TR><TD ALIGN="LEFT">Tr(XᵀAY) 是内积</TD><TD ALIGN="LEFT">A 正定对称；对称性用 tr M = tr Mᵀ<BR ALIGN="LEFT"/>正定性：Σⱼ xⱼᵀAxⱼ &gt; 0（xⱼ 为 X 的列）</TD><TD>2023 八</TD></TR>
+
+    <TR><TD COLSPAN="3" BGCOLOR="#E2F0D9" ALIGN="LEFT"><B>Jordan 形 / 其他（第一、二章）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">A² = E（或 A² = A、Aᵐ = E）<BR ALIGN="LEFT"/>⇒ 可对角化</TD><TD ALIGN="LEFT">化 Jordan 形，Jₖ(λ)² 的 (1,2) 元 = 2λ<BR ALIGN="LEFT"/>与 E 的要求矛盾 ⇒ 全是 1 阶块</TD><TD>作业<BR/>习题 2-5、2-6</TD></TR>
+    <TR><TD ALIGN="LEFT">A = D + N（D 可对角化、<BR ALIGN="LEFT"/>N 幂零、DN = ND）</TD><TD ALIGN="LEFT">J = Λ + N_J（对角 + 上方 1）<BR ALIGN="LEFT"/>D = PΛP⁻¹，N = PN_JP⁻¹</TD><TD>2022 八</TD></TR>
+    <TR><TD ALIGN="LEFT">AB − BA = C，C 与 A、B<BR ALIGN="LEFT"/>可交换 ⇒ C 幂零</TD><TD ALIGN="LEFT">Cᵏ = A(BCᵏ⁻¹) − (BCᵏ⁻¹)A ⇒ tr Cᵏ = 0（∀k）<BR ALIGN="LEFT"/>⇒ 特征值全为 0</TD><TD>2024-25 II 七</TD></TR>
+    <TR><TD ALIGN="LEFT">{A : tr A = 0} 的维数与基</TD><TD ALIGN="LEFT">维数 n² − 1<BR ALIGN="LEFT"/>基：Eᵢⱼ（i ≠ j）与 Eᵢᵢ − Eₙₙ（i &lt; n）</TD><TD>2021 II 八<BR/>2024 填3</TD></TR>
+    <TR><TD ALIGN="LEFT">det(e^{kE+A}) = e^{nk + tr A}</TD><TD ALIGN="LEFT">tr(kE + A) = nk + tr A，再用 det eᴬ = e^{tr A}</TD><TD>2019 II 七</TD></TR>
+  </TABLE>>];
+}

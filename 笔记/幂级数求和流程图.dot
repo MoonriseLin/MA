@@ -1,0 +1,60 @@
+digraph SERIES {
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.25, ranksep=0.25, pad=0.15, labelloc=t,
+         label=<<FONT POINT-SIZE="26"><B>矩阵幂级数：证明收敛并求和</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#555555">教材 §5.4–5.5 · 课件 Chapter 5 · 每年大题七（10 分）　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=14, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.1,0.05"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=12, color="#2E5597", arrowsize=0.7];
+
+  start [fillcolor="#D9E2F3", label=<<B>已知 A 与级数 Σ cₖ Aᵏ</B><BR/><FONT COLOR="#C00000">⚠ 先看清求和从 k = 0 还是 k = 1 开始</FONT>>];
+
+  S1 [label=<<B>① 求 A 的特征值</B>　|λE − A| = 0<BR/>谱半径 ρ(A) = max |λᵢ|<BR/><FONT COLOR="#C00000">⚠ 用迹验算：Σλ = tr A</FONT>>];
+
+  S2 [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
+    <TR><TD COLSPAN="2"><B>② 纯量级数 Σ cₖ xᵏ 的收敛半径 R</B></TD></TR>
+    <TR><TD>系数是 1、k、2k+1、k+1 …（多项式）</TD><TD><B>R = 1</B></TD></TR>
+    <TR><TD>系数含 1/10ᵏ（并入：Σ … (A/10)ᵏ）</TD><TD><B>R = 10</B></TD></TR>
+    <TR><TD>系数是 1/k!（eˣ、sin x、cos x）</TD><TD><B>R = ∞</B></TD></TR>
+  </TABLE>>];
+
+  D [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>ρ(A) &lt; R ？</B>>];
+  yes [fillcolor="#E2F0D9", color="#548235", label=<<B>绝对收敛</B><BR/>答题要写：「纯量级数的收敛半径 R = …，<BR/>ρ(A) = … &lt; R，故矩阵幂级数绝对收敛」>];
+  no [fillcolor="#FFFFFF", color="#7F7F7F", label=<ρ(A) &gt; R：发散<BR/>ρ(A) = R：另行判断<BR/>（考试基本不出）>];
+
+  S3 [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
+    <TR><TD COLSPAN="2"><B>③ 求纯量和函数 f(x)</B>：拆系数，再查表（|x| &lt; 1）</TD></TR>
+    <TR><TD>Σ_{k=0}^∞ xᵏ</TD><TD>1 / (1 − x)</TD></TR>
+    <TR><TD>Σ_{k=1}^∞ xᵏ</TD><TD>x / (1 − x)</TD></TR>
+    <TR><TD>Σ_{k=1}^∞ k xᵏ</TD><TD>x / (1 − x)²</TD></TR>
+    <TR><TD>Σ_{k=0}^∞ (k+1) xᵏ</TD><TD>1 / (1 − x)²</TD></TR>
+    <TR><TD COLSPAN="2">例：Σ (2k+3)xᵏ = 2·Σ k xᵏ + 3·Σ xᵏ = (3 − x)/(1 − x)²<BR/>来历：Σxᵏ = 1/(1−x) 两边对 x 求导、再乘 x<BR/><FONT COLOR="#C00000">⚠ 下标从 0 和从 1 开始差第一项</FONT></TD></TR>
+  </TABLE>>];
+
+  choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>④ 代入 A</B><BR/>选一种算法>];
+
+  MA [fillcolor="#E2F0D9", color="#548235", label=<<B>方法 A：特征值法（推荐）</B><BR/>算 f(λ₁), f(λ₂), …<BR/>S = Σ f(λᵢ) Gᵢ（谱分解）<BR/>或 S = P · diag(f(λᵢ)) · P⁻¹<BR/>适合：特征向量好求（对称阵）>];
+  MB [label=<<B>方法 B：直接代矩阵</B><BR/>S = f(A)：x → A，1 → E，<BR/>除法 → 乘逆矩阵<BR/>例：(3 − x)/(1 − x)² → (3E − A)(E − A)⁻²<BR/>适合：只需求一个 2×2 逆>];
+
+  S5 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑤ 验算</B><BR/>取特征向量 v：S·v 应等于 f(λ)·v<BR/>得分点：特征值、ρ(A) 数值、R、和函数 f(x)、最终矩阵>];
+
+  start -> S1; start -> S2; S1 -> D; S2 -> D;
+  { rank=same; S1; S2; }
+  D -> yes [label=" 是"];
+  D -> no [label=" 否"];
+  { rank=same; yes; no; }
+  yes -> S3 -> choose;
+  choose -> MA; choose -> MB;
+  { rank=same; MA; MB; }
+  MA -> S5; MB -> S5;
+
+  ex [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3"><B>真题</B></TD><TD BGCOLOR="#D9E2F3"><B>特征值 / ρ</B></TD><TD BGCOLOR="#D9E2F3"><B>和函数</B></TD><TD BGCOLOR="#D9E2F3"><B>结果</B></TD></TR>
+    <TR><TD ALIGN="LEFT">2023 七<BR ALIGN="LEFT"/>A = (1/8)(1 3; 3 1)<BR ALIGN="LEFT"/>Σ_{k=0} (2k+3)Aᵏ</TD><TD>1/2, −1/4<BR/>ρ = 1/2</TD><TD>(3 − x)/(1 − x)²<BR/>f(1/2) = 10<BR/>f(−1/4) = 52/25</TD><TD>(1/25)(151 99; 99 151)</TD></TR>
+    <TR><TD ALIGN="LEFT">2024 七<BR ALIGN="LEFT"/>A = (1/5)(1 3; 3 1)<BR ALIGN="LEFT"/>Σ_{k=1} k Aᵏ</TD><TD>4/5, −2/5<BR/>ρ = 4/5</TD><TD>x/(1 − x)²<BR/>f(4/5) = 20</TD><TD>(5/49)(97 99; 99 97)</TD></TR>
+    <TR><TD ALIGN="LEFT">2005/07/15<BR ALIGN="LEFT"/>A = (1/2 −a; −a 1/2)<BR ALIGN="LEFT"/>Σ_{k=1} (2k+1)Aᵏ</TD><TD>1/2 ± a</TD><TD>收敛 ⟺ |a| &lt; 1/2</TD><TD>a = 0 时 S = 5E</TD></TR>
+  </TABLE>>];
+  S5 -> ex [style=invis]; ex -> lim [style=invis];
+
+  lim [shape=note, fillcolor="#FFFFFF", color="#7F7F7F", fontsize=13, label=<<B>相关：矩阵序列极限（填空）</B><BR ALIGN="LEFT"/>· Aᵏ → 0 ⟺ ρ(A) &lt; 1<BR ALIGN="LEFT"/>· 求 lim Aᵏ：化对角 / Jordan 形<BR ALIGN="LEFT"/>　|λ| &lt; 1 的部分 → 0，λ = 1 的部分不变<BR ALIGN="LEFT"/>· 例（2024-25 II）：A = diag(1, J₂(0.6))<BR ALIGN="LEFT"/>　→ lim Aᵏ = diag(1, 0, 0)<BR ALIGN="LEFT"/>>];
+}

@@ -1,0 +1,55 @@
+digraph MATFUNC {
+  graph [fontname="Noto Sans CJK SC", rankdir=TB, nodesep=0.25, ranksep=0.25, pad=0.15, labelloc=t,
+         label=<<FONT POINT-SIZE="26"><B>矩阵函数：多项式表示法</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#555555">教材 §6.2–6.3 · 课件 Chapter 6 · 每年大题二第 (2) 问　　<FONT COLOR="#C00000">红字 = 易错点</FONT></FONT>>];
+  node  [fontname="Noto Sans CJK SC", fontsize=14, shape=box, style="rounded,filled", fillcolor="#F3F6FB", color="#2E5597", penwidth=1.2, margin="0.1,0.05"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=12, color="#2E5597", arrowsize=0.7];
+
+  start [fillcolor="#D9E2F3", label=<<B>已知 A，求 f(A)</B><BR/>常见：e^{tA}、sin πA、cos(π/2·A)、sin(At)<BR/>思路：找低次多项式 g，在特征值处「对上」f<BR/>则 f(A) = g(A)>];
+
+  S1 [label=<<B>① 求最小多项式 m(λ)</B>（秩方法 / Jordan 形）<BR/>每个特征值取<B>最大块的阶数</B>作指数<BR/><B>次数 s = 各因式指数之和</B><BR/>例：(λ−4)² → s = 2；(λ−1)²(λ−2) → s = 3>];
+
+  S2 [label=<<B>② 设 g</B>：最高次比 m 低 1 次，共 s 个未知数<BR/>g(λ) = a₀ + a₁λ + … + a_{s−1}λ^{s−1}<BR/>（或写成 α + β(λ−a) + γ(λ−a)²<BR/>a 取重根，更好解）>];
+
+  S3 [label=<
+  <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
+    <TR><TD COLSPAN="2"><B>③ 列条件</B>（共 s 个，与未知数个数相同）</TD></TR>
+    <TR><TD>m 中的因式</TD><TD>要列的条件</TD></TR>
+    <TR><TD>(λ − a)¹</TD><TD>g(a) = f(a)</TD></TR>
+    <TR><TD>(λ − a)²</TD><TD>g(a) = f(a)，g′(a) = f′(a)</TD></TR>
+    <TR><TD>(λ − a)³</TD><TD>再加 g″(a) = f″(a)</TD></TR>
+    <TR><TD COLSPAN="2"><FONT COLOR="#C00000">⚠ 对 λ 求导，t 当常数</FONT></TD></TR>
+  </TABLE>>];
+
+  der [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3"><B>f(λ)</B></TD><TD BGCOLOR="#D9E2F3"><B>f′(λ)</B></TD></TR>
+    <TR><TD>e^{λt}</TD><TD>t·e^{λt}</TD></TR>
+    <TR><TD>sin(πλ)</TD><TD>π·cos(πλ)</TD></TR>
+    <TR><TD>cos(πλ/2)</TD><TD>−(π/2)·sin(πλ/2)</TD></TR>
+    <TR><TD>sin(λt)</TD><TD>t·cos(λt)</TD></TR>
+    <TR><TD COLSPAN="2">sin kπ = 0，cos 2kπ = 1<BR/>常让结果大幅简化</TD></TR>
+  </TABLE>>];
+
+  S4 [label=<<B>④ 解方程组</B>，求出 a₀, a₁, …>];
+
+  S5 [fillcolor="#E2F0D9", color="#548235", label=<<B>⑤ 代入矩阵</B><BR/>f(A) = a₀E + a₁A + a₂A² + …<BR/><FONT COLOR="#C00000">⚠ 常数项乘 E；先算好 A²</FONT>>];
+
+  S6 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑥ 验算</B><BR/>e^{tA}：t = 0 时应得 E<BR/>任意 f：tr f(A) = Σ f(λᵢ)（按特征多项式的重数）>];
+
+  start -> S1 -> S2 -> S3 -> S4 -> S5 -> S6;
+  S3 -> der [style=dashed, arrowhead=none];
+  { rank=same; S3; der; }
+
+  alt [fillcolor="#FFFFFF", color="#7F7F7F", label=<<B>另一种：Jordan 表示法</B><BR/>（题目要求 P 时才用）<BR/>f(A) = P · f(J) · P⁻¹<BR/>f(J₂(λ)) = ( f  f′ ; 0  f )，f(J₃(λ)) 再加 f″/2!<BR/>P 用链：N = A − λᵢE<BR/>选 x 使 N^{k−1}x ≠ 0<BR/>列为 (N^{k−1}x, …, Nx, x)<BR/>验算 AP = PJ>];
+  S6 -> alt [style=invis];
+  { rank=same; S6; alt; }
+
+  ex [shape=plaintext, label=<
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
+    <TR><TD BGCOLOR="#D9E2F3"><B>例</B></TD><TD BGCOLOR="#D9E2F3"><B>m(λ)</B></TD><TD BGCOLOR="#D9E2F3"><B>条件 → 系数</B></TD><TD BGCOLOR="#D9E2F3"><B>结果</B></TD></TR>
+    <TR><TD ALIGN="LEFT">2022 二 / 2024 三<BR ALIGN="LEFT"/>(2 2 1; −2 6 1; 0 0 4)</TD><TD>(λ−4)²</TD><TD>a₀ + 4a₁ = e^{4t}<BR/>a₁ = t e^{4t}</TD><TD>e^{tA} = e^{4t}[E + t(A − 4E)]<BR/>sin πA = π(A − 4E)<BR/>cos(π/2·A) = E</TD></TR>
+    <TR><TD ALIGN="LEFT">(−1 1 0; −4 3 0; 1 0 2)<BR ALIGN="LEFT"/>求 sin(π/2·A)</TD><TD>(λ−1)²(λ−2)</TD><TD>g(1) = 1，g′(1) = 0<BR/>g(2) = 0 → g = 2λ − λ²</TD><TD>2A − A²<BR/>= (1 0 0; 0 1 0; 1 −1 0)</TD></TR>
+    <TR><TD ALIGN="LEFT">2025-26 回忆题<BR ALIGN="LEFT"/>(2 0; 1 2)，求 sin(At)</TD><TD>(λ−2)²</TD><TD>f(2) = sin 2t<BR/>f′(2) = t cos 2t</TD><TD>sin2t·E<BR/>+ t·cos2t·(A − 2E)</TD></TR>
+  </TABLE>>];
+  S6 -> ex [style=invis];
+}
