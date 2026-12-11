@@ -21,7 +21,10 @@ render 谱分解流程图.dot     "$TMP/spec.pdf";  a4 "$TMP/spec.pdf" 谱分解
 render 幂级数求和流程图.dot "$TMP/ser.pdf";  a4 "$TMP/ser.pdf"  幂级数求和流程图.pdf
 render 矩阵函数流程图.dot   "$TMP/mf.pdf";   a4 "$TMP/mf.pdf"   矩阵函数流程图.pdf
 render 常见证明思路.dot     "$TMP/pf.pdf";   a4 "$TMP/pf.pdf"   常见证明思路.pdf
-render 第一章对照表.dot     "$TMP/c1.pdf";   a4 "$TMP/c1.pdf"   第一章对照表.pdf
+render 第一章对照表_1.dot   "$TMP/c1a.pdf"
+render 第一章对照表_2.dot   "$TMP/c1b.pdf"
+pdfunite "$TMP/c1a.pdf" "$TMP/c1b.pdf" "$TMP/c1.pdf"
+a4 "$TMP/c1.pdf" 第一章对照表.pdf
 
 render Jordan_1_因子逻辑链.dot      "$TMP/j1.pdf"
 render Jordan_2_lambda矩阵路线.dot  "$TMP/j2.pdf"
