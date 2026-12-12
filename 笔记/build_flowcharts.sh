@@ -29,6 +29,7 @@ render 第三章笔记_1.dot     "$TMP/c3a.pdf"
 render 第三章笔记_2.dot     "$TMP/c3b.pdf"
 pdfunite "$TMP/c3a.pdf" "$TMP/c3b.pdf" "$TMP/c3.pdf"
 a4 "$TMP/c3.pdf" 第三章笔记.pdf
+render 第五章范数表.dot     "$TMP/c5.pdf";   a4 "$TMP/c5.pdf"   第五章范数表.pdf
 
 render Jordan_1_因子逻辑链.dot      "$TMP/j1.pdf"
 render Jordan_2_lambda矩阵路线.dot  "$TMP/j2.pdf"
