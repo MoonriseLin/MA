@@ -40,7 +40,7 @@ digraph MATFUNC {
   S3 -> der [style=dashed, arrowhead=none];
   { rank=same; S3; der; }
 
-  alt [fillcolor="#FFFFFF", color="#7F7F7F", label=<<B>另一种：Jordan 表示法</B><BR/>（题目要求 P 时才用）<BR/>f(A) = P · f(J) · P⁻¹<BR/>f(J₂(λ)) = ( f  f′ ; 0  f )，f(J₃(λ)) 再加 f″/2!<BR/>P 用链：N = A − λᵢE<BR/>选 x 使 N^{k−1}x ≠ 0<BR/>列为 (N^{k−1}x, …, Nx, x)<BR/>验算 AP = PJ>];
+  alt [fillcolor="#FFFFFF", color="#7F7F7F", label=<<B>另一种：Jordan 表示法</B><BR/>（题目要求 P 时才用）<BR/>f(A) = P · f(J) · P⁻¹<BR/>f(J₂(λ)) = ( f  f′ ; 0  f )，f(J₃(λ)) 再加 f″/2!<BR/>求 P（课件做法）：设 P = (X₁, X₂, X₃)<BR/>AP = PJ 按列写方程<BR/>1 所在列：(A − λE)X₃ = X₂<BR/>X₂ 取 k₁α₁ + k₂α₂，令秩相等定 k<BR/>验算 AP = PJ>];
   S6 -> alt [style=invis];
   { rank=same; S6; alt; }
 
