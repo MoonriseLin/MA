@@ -18,7 +18,7 @@ digraph SERIES {
 
   D [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>ρ(A) &lt; R ？</B>>];
   yes [fillcolor="#E2F0D9", color="#548235", label=<<B>绝对收敛</B><BR/>答题要写：「纯量级数的收敛半径 R = …，<BR/>ρ(A) = … &lt; R，故矩阵幂级数绝对收敛」>];
-  no [fillcolor="#FFFFFF", color="#7F7F7F", label=<ρ(A) &gt; R：发散<BR/>ρ(A) = R：另行判断<BR/>（考试基本不出）>];
+  no [fillcolor="#FFFFFF", color="#7F7F7F", label=<ρ(A) &gt; R：发散<BR/>ρ(A) = R：另行判断<BR/>（课件例 18：化 Jordan 形逐项看；考试基本不出）>];
 
   S3 [label=<
   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
@@ -32,8 +32,8 @@ digraph SERIES {
 
   choose [shape=diamond, style="filled", fillcolor="#FFF2CC", color="#BF9000", label=<<B>④ 代入 A</B><BR/>选一种算法>];
 
-  MA [fillcolor="#E2F0D9", color="#548235", label=<<B>方法 A：特征值法（推荐）</B><BR/>算 f(λ₁), f(λ₂), …<BR/>S = Σ f(λᵢ) Gᵢ（谱分解）<BR/>或 S = P · diag(f(λᵢ)) · P⁻¹<BR/>适合：特征向量好求（对称阵）>];
-  MB [label=<<B>方法 B：直接代矩阵</B><BR/>S = f(A)：x → A，1 → E，<BR/>除法 → 乘逆矩阵<BR/>例：(3 − x)/(1 − x)² → (3E − A)(E − A)⁻²<BR/>适合：只需求一个 2×2 逆>];
+  MA [fillcolor="#E2F0D9", color="#548235", label=<<B>方法 A：特征值法</B><BR/>算 f(λ₁), f(λ₂), …<BR/>S = Σ f(λᵢ) Gᵢ（谱分解）<BR/>或 S = P · diag(f(λᵢ)) · P⁻¹<BR/>适合：2×2 对称阵（近年真题都是）<BR/>要求 A 可对角化>];
+  MB [label=<<B>方法 B：直接代矩阵（课件写法）</B><BR/>S = f(A)：x → A，1 → E，<BR/>除法 → 乘逆矩阵<BR/>例：(3 − x)/(1 − x)² → (3E − A)(E − A)⁻²<BR/>课件例 9、例 17 就这样做<BR/>A 不可对角化也能用<BR/>适合：只需求一个 2×2 逆>];
 
   S5 [fillcolor="#FCE4D6", color="#C55A11", label=<<B>⑤ 验算</B><BR/>取特征向量 v：S·v 应等于 f(λ)·v<BR/>得分点：特征值、ρ(A) 数值、R、和函数 f(x)、最终矩阵>];
 
