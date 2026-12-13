@@ -12,7 +12,7 @@ digraph MATFUNC {
 
   S3 [label=<
   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#2E5597">
-    <TR><TD COLSPAN="2"><B>③ 列条件</B>（共 s 个，与未知数个数相同）</TD></TR>
+    <TR><TD COLSPAN="2"><B>③ 列出条件</B>（共 s 个，与未知数个数相同）</TD></TR>
     <TR><TD>m 中的因式</TD><TD>要列的条件</TD></TR>
     <TR><TD>(λ − a)¹</TD><TD>g(a) = f(a)</TD></TR>
     <TR><TD>(λ − a)²</TD><TD>g(a) = f(a)，g′(a) = f′(a)</TD></TR>
@@ -48,7 +48,7 @@ digraph MATFUNC {
   <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F">
     <TR><TD BGCOLOR="#D9E2F3"><B>例</B></TD><TD BGCOLOR="#D9E2F3"><B>m(λ)</B></TD><TD BGCOLOR="#D9E2F3"><B>条件 → 系数</B></TD><TD BGCOLOR="#D9E2F3"><B>结果</B></TD></TR>
     <TR><TD ALIGN="LEFT">2022 二 / 2024 三<BR ALIGN="LEFT"/>(2 2 1; −2 6 1; 0 0 4)</TD><TD>(λ−4)²</TD><TD>a₀ + 4a₁ = e^{4t}<BR/>a₁ = t e^{4t}</TD><TD>e^{tA} = e^{4t}[E + t(A − 4E)]<BR/>sin πA = π(A − 4E)<BR/>cos(π/2·A) = E</TD></TR>
-    <TR><TD ALIGN="LEFT">(−1 1 0; −4 3 0; 1 0 2)<BR ALIGN="LEFT"/>求 sin(π/2·A)</TD><TD>(λ−1)²(λ−2)</TD><TD>g(1) = 1，g′(1) = 0<BR/>g(2) = 0 → g = 2λ − λ²</TD><TD>2A − A²<BR/>= (1 0 0; 0 1 0; 1 −1 0)</TD></TR>
+    <TR><TD ALIGN="LEFT">2008 二<BR ALIGN="LEFT"/>(−1 1 0; −4 3 0; 1 0 2)<BR ALIGN="LEFT"/>求 sin(π/2·A)</TD><TD>(λ−1)²(λ−2)</TD><TD>g(1) = 1，g′(1) = 0<BR/>g(2) = 0 → g = 2λ − λ²</TD><TD>2A − A²<BR/>= (1 0 0; 0 1 0; 1 −1 0)</TD></TR>
     <TR><TD ALIGN="LEFT">2025-26 回忆题<BR ALIGN="LEFT"/>(2 0; 1 2)，求 sin(At)</TD><TD>(λ−2)²</TD><TD>f(2) = sin 2t<BR/>f′(2) = t cos 2t</TD><TD>sin2t·E<BR/>+ t·cos2t·(A − 2E)</TD></TR>
   </TABLE>>];
   S6 -> ex [style=invis];
